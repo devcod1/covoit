@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Profil Conducteur</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/profil-conducteur.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="conductor-dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Tableau de Bord</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profil-conducteur.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 9c-.3-.6-.9-1-1.6-1H7.2c-.7 0-1.3.4-1.6 1L3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <span class="nav-text">Profil Conducteur</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link client-mode">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="nav-text">Mode Client</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Profil Conducteur</h1>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Driver Profile Header -->
+                <div class="driver-profile-header">
+                    <div class="profile-main">
+                        <div class="profile-avatar-section">
+                            <div class="profile-avatar">JD</div>
+                            <div class="driver-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                                Conducteur Vérifié
+                            </div>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <h2>John Doe</h2>
+                            <p class="member-since">Conducteur depuis janvier 2024</p>
+                            <div class="driver-stats">
+                                <div class="stat">
+                                    <span class="stat-number">4.9</span>
+                                    <span class="stat-label">Note moyenne</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">89</span>
+                                    <span class="stat-label">Trajets effectués</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">98%</span>
+                                    <span class="stat-label">Taux d'acceptation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="personal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Informations personnelles
+                    </button>
+                    <button class="tab-btn" data-tab="vehicle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 9c-.3-.6-.9-1-1.6-1H7.2c-.7 0-1.3.4-1.6 1L3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        Véhicule & Documents
+                    </button>
+                    <button class="tab-btn" data-tab="preferences">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+                        </svg>
+                        Préférences de conduite
+                    </button>
+                    <button class="tab-btn" data-tab="earnings">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        Gains & Statistiques
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content active" id="personal">
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Informations personnelles</h3>
+                                <button class="btn btn-secondary btn-sm" id="editPersonal">Modifier</button>
+                            </div>
+                            <div class="card-content">
+                                <form class="profile-form" id="personalForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Nom complet</label>
+                                            <input type="text" class="form-input" value="John Doe" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-input" value="john.doe@email.com" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Téléphone</label>
+                                            <input type="tel" class="form-input" value="+213 555 123 456" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Date de naissance</label>
+                                            <input type="date" class="form-input" value="1990-05-15" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Adresse</label>
+                                        <input type="text" class="form-input" value="123 Rue de la Liberté, Alger" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bio conducteur</label>
+                                        <textarea class="form-textarea" rows="3" readonly>Conducteur expérimenté avec plus de 10 ans au volant. J'aime partager mes trajets et rencontrer de nouvelles personnes. Conduite sécurisée et ponctualité garanties.</textarea>
+                                    </div>
+                                    <div class="form-actions" style="display: none;">
+                                        <button type="button" class="btn btn-secondary" id="cancelPersonal">Annuler</button>
+                                        <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="vehicle">
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Informations du véhicule</h3>
+                                <button class="btn btn-secondary btn-sm" id="editVehicle">Modifier</button>
+                            </div>
+                            <div class="card-content">
+                                <form class="profile-form" id="vehicleForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Marque et modèle</label>
+                                            <input type="text" class="form-input" value="Toyota Corolla" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Année</label>
+                                            <input type="number" class="form-input" value="2020" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Couleur</label>
+                                            <input type="text" class="form-input" value="Blanc" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Plaque d'immatriculation</label>
+                                            <input type="text" class="form-input" value="123456-16" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Type de carburant</label>
+                                            <select class="form-input" disabled>
+                                                <option value="Essence" selected>Essence</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Nombre de places</label>
+                                            <select class="form-input" disabled>
+                                                <option value="5" selected>5 places</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions" style="display: none;">
+                                        <button type="button" class="btn btn-secondary" id="cancelVehicle">Annuler</button>
+                                        <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Documents</h3>
+                                <span class="verification-status verified">Vérifié</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="documents-list">
+                                    <div class="document-item">
+                                        <div class="document-info">
+                                            <div class="document-name">Permis de conduire</div>
+                                            <div class="document-details">DL123456789 • Expire le 15/05/2030</div>
+                                        </div>
+                                        <div class="document-status verified">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M9 12l2 2 4-4"/>
+                                            </svg>
+                                            Vérifié
+                                        </div>
+                                    </div>
+                                    <div class="document-item">
+                                        <div class="document-info">
+                                            <div class="document-name">Assurance véhicule</div>
+                                            <div class="document-details">Police #789456123 • Expire le 20/12/2025</div>
+                                        </div>
+                                        <div class="document-status verified">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M9 12l2 2 4-4"/>
+                                            </svg>
+                                            Vérifié
+                                        </div>
+                                    </div>
+                                    <div class="document-item">
+                                        <div class="document-info">
+                                            <div class="document-name">Carte grise</div>
+                                            <div class="document-details">CG987654321 • Toyota Corolla 2020</div>
+                                        </div>
+                                        <div class="document-status verified">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M9 12l2 2 4-4"/>
+                                            </svg>
+                                            Vérifié
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="preferences">
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Préférences de conduite</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="preferences-form">
+                                    <div class="preference-group">
+                                        <h4>Conversation</h4>
+                                        <div class="preference-options">
+                                            <label class="radio-label">
+                                                <input type="radio" name="conversation" value="none">
+                                                <span class="radio-custom"></span>
+                                                Pas de conversation
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="conversation" value="moderate" checked>
+                                                <span class="radio-custom"></span>
+                                                Conversation modérée
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="conversation" value="chatty">
+                                                <span class="radio-custom"></span>
+                                                J'aime discuter
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="preference-group">
+                                        <h4>Musique</h4>
+                                        <div class="preference-options">
+                                            <label class="radio-label">
+                                                <input type="radio" name="music" value="none">
+                                                <span class="radio-custom"></span>
+                                                Pas de musique
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="music" value="low" checked>
+                                                <span class="radio-custom"></span>
+                                                Musique douce
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="music" value="passenger">
+                                                <span class="radio-custom"></span>
+                                                Choix du passager
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="preference-group">
+                                        <h4>Autres préférences</h4>
+                                        <div class="checkbox-options">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span class="checkbox-custom"></span>
+                                                Animaux acceptés (petits)
+                                            </label>
+                                            <label class="checkbox-label">
+                                                <input type="checkbox">
+                                                <span class="checkbox-custom"></span>
+                                                Fumeur accepté
+                                            </label>
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span class="checkbox-custom"></span>
+                                                Bagages volumineux acceptés
+                                            </label>
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span class="checkbox-custom"></span>
+                                                Réservation instantanée
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary">Sauvegarder les préférences</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="earnings">
+                    <div class="content-grid">
+                        <div class="earnings-overview">
+                            <div class="earning-card">
+                                <div class="earning-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                </div>
+                                <div class="earning-info">
+                                    <div class="earning-amount">127,500 DA</div>
+                                    <div class="earning-label">Gains totaux</div>
+                                </div>
+                            </div>
+                            
+                            <div class="earning-card">
+                                <div class="earning-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                </div>
+                                <div class="earning-info">
+                                    <div class="earning-amount">12,300 DA</div>
+                                    <div class="earning-label">Ce mois-ci</div>
+                                </div>
+                            </div>
+                            
+                            <div class="earning-card">
+                                <div class="earning-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div class="earning-info">
+                                    <div class="earning-amount">2,850 DA</div>
+                                    <div class="earning-label">Gain moyen/trajet</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Historique des gains</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="earnings-history">
+                                    <div class="earning-entry">
+                                        <div class="entry-date">12 Nov 2025</div>
+                                        <div class="entry-route">Alger → Oran</div>
+                                        <div class="entry-amount">+2,500 DA</div>
+                                    </div>
+                                    <div class="earning-entry">
+                                        <div class="entry-date">10 Nov 2025</div>
+                                        <div class="entry-route">Constantine → Alger</div>
+                                        <div class="entry-amount">+3,200 DA</div>
+                                    </div>
+                                    <div class="earning-entry">
+                                        <div class="entry-date">8 Nov 2025</div>
+                                        <div class="entry-route">Alger → Sétif</div>
+                                        <div class="entry-amount">+1,800 DA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Edit functionality
+        function setupEditForm(editBtnId, formId, cancelBtnId) {
+            document.getElementById(editBtnId).addEventListener('click', function() {
+                const form = document.getElementById(formId);
+                const inputs = form.querySelectorAll('input, textarea, select');
+                const actions = form.querySelector('.form-actions');
+                
+                inputs.forEach(input => {
+                    input.removeAttribute('readonly');
+                    input.removeAttribute('disabled');
+                });
+                
+                actions.style.display = 'flex';
+                this.style.display = 'none';
+            });
+            
+            document.getElementById(cancelBtnId).addEventListener('click', function() {
+                const form = document.getElementById(formId);
+                const inputs = form.querySelectorAll('input, textarea, select');
+                const actions = form.querySelector('.form-actions');
+                const editBtn = document.getElementById(editBtnId);
+                
+                inputs.forEach(input => {
+                    input.setAttribute('readonly', 'readonly');
+                    if (input.tagName === 'SELECT') {
+                        input.setAttribute('disabled', 'disabled');
+                    }
+                });
+                
+                actions.style.display = 'none';
+                editBtn.style.display = 'inline-flex';
+            });
+        }
+
+        setupEditForm('editPersonal', 'personalForm', 'cancelPersonal');
+        setupEditForm('editVehicle', 'vehicleForm', 'cancelVehicle');
+
+        // Form submissions
+        document.getElementById('personalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Informations personnelles mises à jour !');
+            document.getElementById('cancelPersonal').click();
+        });
+
+        document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Informations du véhicule mises à jour !');
+            document.getElementById('cancelVehicle').click();
+        });
+    </script>
+</body>
+</html>

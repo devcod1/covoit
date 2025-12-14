@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Réservation & Paiement</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/reservation.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <a href="detail-annonce.html" class="breadcrumb-link">Détail du trajet</a>
+                    <span class="breadcrumb-separator">></span>
+                    <span class="breadcrumb-current">Réservation & Paiement</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="reservation-container">
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="step completed">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Sélection</div>
+                        </div>
+                        <div class="step-line completed"></div>
+                        <div class="step active">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Réservation</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Paiement</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Confirmation</div>
+                        </div>
+                    </div>
+
+                    <div class="reservation-grid">
+                        <!-- Left Column - Forms -->
+                        <div class="reservation-left">
+                            <!-- Trip Summary -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Récapitulatif du trajet</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="trip-summary">
+                                        <div class="trip-route-summary">
+                                            <div class="route-point">
+                                                <div class="city-name">Alger</div>
+                                                <div class="location-detail">Station Tafourah</div>
+                                                <div class="time">14:30</div>
+                                            </div>
+                                            <div class="route-arrow">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                                </svg>
+                                            </div>
+                                            <div class="route-point">
+                                                <div class="city-name">Oran</div>
+                                                <div class="location-detail">Gare routière</div>
+                                                <div class="time">19:00</div>
+                                            </div>
+                                        </div>
+                                        <div class="trip-date">Aujourd'hui, 12 novembre 2025</div>
+                                        <div class="driver-summary">
+                                            <div class="driver-avatar">AM</div>
+                                            <div class="driver-info">
+                                                <div class="driver-name">Ahmed Mansouri</div>
+                                                <div class="driver-rating">⭐ 4.8 (127 avis)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Passenger Information -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Informations passager</h3>
+                                </div>
+                                <div class="card-content">
+                                    <form class="passenger-form" id="passengerForm">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Nom complet *</label>
+                                                <input type="text" class="form-input" value="John Doe" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Téléphone *</label>
+                                                <input type="tel" class="form-input" value="+213 555 123 456" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Email *</label>
+                                            <input type="email" class="form-input" value="john.doe@email.com" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Nombre de places *</label>
+                                            <select class="form-input" id="seatCount" required>
+                                                <option value="1" selected>1 place</option>
+                                                <option value="2">2 places</option>
+                                                <option value="3">3 places</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Message au conducteur (optionnel)</label>
+                                            <textarea class="form-textarea" rows="3" placeholder="Présentez-vous au conducteur..."></textarea>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Méthode de paiement</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="payment-methods">
+                                        <label class="payment-method active">
+                                            <input type="radio" name="payment" value="card" checked>
+                                            <div class="payment-option">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                                </svg>
+                                                <span>Carte bancaire</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="card-form" id="cardForm">
+                                        <div class="form-group">
+                                            <label class="form-label">Numéro de carte *</label>
+                                            <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Date d'expiration *</label>
+                                                <input type="text" class="form-input" placeholder="MM/AA" maxlength="5" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">CVV *</label>
+                                                <input type="text" class="form-input" placeholder="123" maxlength="3" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Nom sur la carte *</label>
+                                            <input type="text" class="form-input" placeholder="JOHN DOE" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Summary -->
+                        <div class="reservation-right">
+                            <!-- Price Summary -->
+                            <div class="price-summary-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Récapitulatif des prix</h3>
+                                </div>
+                                <div class="card-content">
+                                    <div class="price-breakdown">
+                                        <div class="price-row">
+                                            <span>2,500 DA × <span id="seatCountDisplay">1</span> place(s)</span>
+                                            <span id="subtotal">2,500 DA</span>
+                                        </div>
+                                        <div class="price-row">
+                                            <span>Frais de service</span>
+                                            <span id="serviceFee">250 DA</span>
+                                        </div>
+                                        <div class="price-row total-row">
+                                            <span>Total</span>
+                                            <span id="totalAmount">2,750 DA</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="payment-security">
+                                        <div class="security-item">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                            </svg>
+                                            <span>Paiement sécurisé SSL</span>
+                                        </div>
+                                        <div class="security-item">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M9 12l2 2 4-4"/>
+                                                <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"/>
+                                                <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"/>
+                                            </svg>
+                                            <span>Remboursement garanti</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="terms-section">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="acceptTerms" required>
+                                            <span class="checkmark"></span>
+                                            J'accepte les <a href="#" class="terms-link">conditions d'utilisation</a> et la <a href="#" class="terms-link">politique d'annulation</a>
+                                        </label>
+                                        
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="shareContact">
+                                            <span class="checkmark"></span>
+                                            J'autorise le partage de mes coordonnées avec le conducteur
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons">
+                                <button type="button" class="btn btn-secondary btn-full" onclick="history.back()">
+                                    Retour
+                                </button>
+                                <button type="button" class="btn btn-primary btn-full" id="confirmBooking">
+                                    Confirmer et payer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Seat count change
+        document.getElementById('seatCount').addEventListener('change', function() {
+            const seatCount = parseInt(this.value);
+            const pricePerSeat = 2500;
+            const serviceFeeBase = 250;
+            
+            const subtotal = pricePerSeat * seatCount;
+            const serviceFee = serviceFeeBase;
+            const total = subtotal + serviceFee;
+            
+            document.getElementById('seatCountDisplay').textContent = seatCount;
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' DA';
+            document.getElementById('serviceFee').textContent = serviceFee.toLocaleString() + ' DA';
+            document.getElementById('totalAmount').textContent = total.toLocaleString() + ' DA';
+        });
+
+        // Card number formatting
+        document.querySelector('input[placeholder="1234 5678 9012 3456"]').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            if (formattedValue.length > 19) formattedValue = formattedValue.substr(0, 19);
+            e.target.value = formattedValue;
+        });
+
+        // Expiry date formatting
+        document.querySelector('input[placeholder="MM/AA"]').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV validation
+        document.querySelector('input[placeholder="123"]').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Confirm booking
+        document.getElementById('confirmBooking').addEventListener('click', function() {
+            const acceptTerms = document.getElementById('acceptTerms').checked;
+            
+            if (!acceptTerms) {
+                alert('Vous devez accepter les conditions d\'utilisation pour continuer.');
+                return;
+            }
+            
+            // Simulate payment processing
+            this.textContent = 'Traitement en cours...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                alert('Réservation confirmée ! Vous allez recevoir un email de confirmation.');
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        });
+
+        // Form validation
+        document.getElementById('passengerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>

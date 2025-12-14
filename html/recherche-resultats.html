@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Résultats de Recherche</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/recherche.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="recherche-resultats.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <span class="nav-text">Rechercher</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Résultats de Recherche</h1>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Search Summary -->
+                <div class="search-summary">
+                    <div class="search-info">
+                        <h2>Alger → Oran</h2>
+                        <p>Aujourd'hui • 1 passager • 12 trajets trouvés</p>
+                    </div>
+                    <button class="btn btn-secondary modify-search-btn">Modifier la recherche</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filters-header">
+                        <h3>Filtres</h3>
+                        <button class="clear-filters-btn">Effacer tout</button>
+                    </div>
+                    <div class="filters-content">
+                        <div class="filter-group">
+                            <label>Heure de départ</label>
+                            <div class="time-filters">
+                                <button class="time-filter active">Matin (6h-12h)</button>
+                                <button class="time-filter">Après-midi (12h-18h)</button>
+                                <button class="time-filter">Soir (18h-24h)</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Prix maximum</label>
+                            <input type="range" class="price-range" min="1000" max="5000" value="3000">
+                            <span class="price-value">3,000 DA</span>
+                        </div>
+                        <div class="filter-group">
+                            <label>Options</label>
+                            <div class="option-filters">
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span>Bagages autorisés</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span>Animaux acceptés</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results List -->
+                <div class="results-section">
+                    <div class="results-header">
+                        <span class="results-count">12 trajets trouvés</span>
+                        <div class="sort-options">
+                            <label>Trier par:</label>
+                            <select class="sort-select">
+                                <option value="time">Heure de départ</option>
+                                <option value="price">Prix croissant</option>
+                                <option value="rating">Note du conducteur</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="results-list">
+                        <!-- Trip Result 1 -->
+                        <div class="trip-result-card">
+                            <div class="trip-time">
+                                <div class="departure-time">14:30</div>
+                                <div class="trip-duration">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span>4h 30min</span>
+                                </div>
+                                <div class="arrival-time">19:00</div>
+                            </div>
+                            
+                            <div class="trip-route">
+                                <div class="route-point">
+                                    <div class="city-name">Alger</div>
+                                    <div class="location-detail">Station Tafourah</div>
+                                </div>
+                                <div class="route-line">
+                                    <div class="intermediate-stops">
+                                        <div class="stop-indicator">
+                                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                            <span class="stop-name">Blida</span>
+                                        </div>
+                                        <div class="stop-indicator">
+                                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                            <span class="stop-name">Chlef</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="route-point">
+                                    <div class="city-name">Oran</div>
+                                    <div class="location-detail">Gare routière</div>
+                                </div>
+                            </div>
+
+                            <div class="driver-info">
+                                <div class="driver-avatar">AM</div>
+                                <div class="driver-details">
+                                    <div class="driver-name">Ahmed Mansouri</div>
+                                    <div class="driver-rating">
+                                        <span class="rating">⭐ 4.8</span>
+                                        <span class="trips-count">127 trajets</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trip-details">
+                                <div class="available-seats">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    <span>3 places</span>
+                                </div>
+                                <div class="trip-options">
+                                    <span class="option-tag">Bagages OK</span>
+                                </div>
+                            </div>
+
+                            <div class="trip-price">
+                                <div class="price-amount">2,500 DA</div>
+                                <div class="price-label">par personne</div>
+                            </div>
+
+                            <div class="trip-actions">
+                                <button class="btn btn-secondary btn-sm">Voir détails</button>
+                                <button class="btn btn-primary">Réserver</button>
+                            </div>
+                        </div>
+
+                        <!-- Trip Result 2 -->
+                        <div class="trip-result-card">
+                            <div class="trip-time">
+                                <div class="departure-time">16:00</div>
+                                <div class="trip-duration">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span>4h 15min</span>
+                                </div>
+                                <div class="arrival-time">20:15</div>
+                            </div>
+                            
+                            <div class="trip-route">
+                                <div class="route-point">
+                                    <div class="city-name">Alger</div>
+                                    <div class="location-detail">Place des Martyrs</div>
+                                </div>
+                                <div class="route-line"></div>
+                                <div class="route-point">
+                                    <div class="city-name">Oran</div>
+                                    <div class="location-detail">Centre-ville</div>
+                                </div>
+                            </div>
+
+                            <div class="driver-info">
+                                <div class="driver-avatar">SF</div>
+                                <div class="driver-details">
+                                    <div class="driver-name">Sarah Ferhat</div>
+                                    <div class="driver-rating">
+                                        <span class="rating">⭐ 4.9</span>
+                                        <span class="trips-count">89 trajets</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trip-details">
+                                <div class="available-seats">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    <span>2 places</span>
+                                </div>
+                                <div class="trip-options">
+                                    <span class="option-tag">Bagages OK</span>
+                                    <span class="option-tag">Animaux OK</span>
+                                </div>
+                            </div>
+
+                            <div class="trip-price">
+                                <div class="price-amount">2,800 DA</div>
+                                <div class="price-label">par personne</div>
+                            </div>
+
+                            <div class="trip-actions">
+                                <button class="btn btn-secondary btn-sm">Voir détails</button>
+                                <button class="btn btn-primary">Réserver</button>
+                            </div>
+                        </div>
+
+                        <!-- Trip Result 3 -->
+                        <div class="trip-result-card">
+                            <div class="trip-time">
+                                <div class="departure-time">18:30</div>
+                                <div class="trip-duration">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span>4h 45min</span>
+                                </div>
+                                <div class="arrival-time">23:15</div>
+                            </div>
+                            
+                            <div class="trip-route">
+                                <div class="route-point">
+                                    <div class="city-name">Alger</div>
+                                    <div class="location-detail">Aéroport Houari Boumediene</div>
+                                </div>
+                                <div class="route-line"></div>
+                                <div class="route-point">
+                                    <div class="city-name">Oran</div>
+                                    <div class="location-detail">Université d'Oran</div>
+                                </div>
+                            </div>
+
+                            <div class="driver-info">
+                                <div class="driver-avatar">KB</div>
+                                <div class="driver-details">
+                                    <div class="driver-name">Karim Benali</div>
+                                    <div class="driver-rating">
+                                        <span class="rating">⭐ 4.7</span>
+                                        <span class="trips-count">203 trajets</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trip-details">
+                                <div class="available-seats">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    <span>4 places</span>
+                                </div>
+                                <div class="trip-options">
+                                    <span class="option-tag">Bagages OK</span>
+                                </div>
+                            </div>
+
+                            <div class="trip-price">
+                                <div class="price-amount">2,200 DA</div>
+                                <div class="price-label">par personne</div>
+                            </div>
+
+                            <div class="trip-actions">
+                                <button class="btn btn-secondary btn-sm">Voir détails</button>
+                                <button class="btn btn-primary">Réserver</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Time filters
+        document.querySelectorAll('.time-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                document.querySelectorAll('.time-filter').forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Price range
+        document.querySelector('.price-range').addEventListener('input', function() {
+            document.querySelector('.price-value').textContent = parseInt(this.value).toLocaleString() + ' DA';
+        });
+
+        // Trip actions
+        document.querySelectorAll('.trip-actions .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent === 'Réserver') {
+                    alert('Redirection vers la page de réservation...');
+                } else {
+                    alert('Affichage des détails du trajet...');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

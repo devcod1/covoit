@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Notifications & Historique</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/notifications.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="notifications.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                        <span class="nav-text">Historique</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Notifications & Historique</h1>
+                <div class="user-menu">
+                    <button class="notification-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Tabs -->
+                <div class="notification-tabs">
+                    <button class="tab-btn active" data-tab="notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        Notifications
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                        Historique des trajets
+                    </button>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content active" id="notifications">
+                    <div class="notifications-header">
+                        <div class="notifications-actions">
+                            <button class="btn btn-secondary btn-sm" id="markAllRead">Tout marquer comme lu</button>
+                            <button class="btn btn-secondary btn-sm" id="clearAll">Effacer tout</button>
+                        </div>
+                    </div>
+
+                    <div class="notifications-list">
+                        <!-- Notification 1 - New -->
+                        <div class="notification-item new">
+                            <div class="notification-icon booking">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 12l2 2 4-4"/>
+                                    <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"/>
+                                    <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"/>
+                                </svg>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">Réservation confirmée</div>
+                                <div class="notification-message">Ahmed Mansouri a accepté votre réservation pour le trajet Alger → Oran du 12 novembre à 14h30.</div>
+                                <div class="notification-time">Il y a 5 minutes</div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn-icon" title="Voir les détails">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Notification 2 - New -->
+                        <div class="notification-item new">
+                            <div class="notification-icon message">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">Nouveau message</div>
+                                <div class="notification-message">Ahmed Mansouri vous a envoyé un message concernant votre trajet de demain.</div>
+                                <div class="notification-time">Il y a 15 minutes</div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn-icon" title="Répondre">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Notification 3 -->
+                        <div class="notification-item">
+                            <div class="notification-icon reminder">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">Rappel de trajet</div>
+                                <div class="notification-message">N'oubliez pas votre trajet Alger → Oran demain à 14h30. Rendez-vous à la Station Tafourah.</div>
+                                <div class="notification-time">Il y a 2 heures</div>
+                            </div>
+                        </div>
+
+                        <!-- Notification 4 -->
+                        <div class="notification-item">
+                            <div class="notification-icon payment">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                </svg>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">Paiement effectué</div>
+                                <div class="notification-message">Votre paiement de 2,750 DA pour le trajet Alger → Oran a été traité avec succès.</div>
+                                <div class="notification-time">Hier</div>
+                            </div>
+                        </div>
+
+                        <!-- Notification 5 -->
+                        <div class="notification-item">
+                            <div class="notification-icon system">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="16" x2="12" y2="12"/>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">Mise à jour de l'application</div>
+                                <div class="notification-message">Une nouvelle version de CovoitEase est disponible avec de nouvelles fonctionnalités.</div>
+                                <div class="notification-time">Il y a 2 jours</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div class="tab-content" id="history">
+                    <div class="history-filters">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">Tous</button>
+                            <button class="filter-btn" data-filter="completed">Terminés</button>
+                            <button class="filter-btn" data-filter="cancelled">Annulés</button>
+                            <button class="filter-btn" data-filter="upcoming">À venir</button>
+                        </div>
+                        <div class="date-filter">
+                            <input type="month" class="form-input" value="2025-11">
+                        </div>
+                    </div>
+
+                    <div class="history-list">
+                        <!-- Trip History 1 -->
+                        <div class="history-item completed">
+                            <div class="trip-status">
+                                <div class="status-badge completed">Terminé</div>
+                                <div class="trip-date">10 novembre 2025</div>
+                            </div>
+                            <div class="trip-info">
+                                <div class="trip-route">
+                                    <span class="city-name">Constantine</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span class="city-name">Alger</span>
+                                </div>
+                                <div class="trip-details">
+                                    <span>08:00 - 12:30</span>
+                                    <span>•</span>
+                                    <span>Sarah Ferhat</span>
+                                    <span>•</span>
+                                    <span>3,200 DA</span>
+                                </div>
+                            </div>
+                            <div class="trip-actions">
+                                <button class="btn btn-secondary btn-sm">Voir détails</button>
+                                <button class="btn btn-primary btn-sm">Évaluer</button>
+                            </div>
+                        </div>
+
+                        <!-- Trip History 2 -->
+                        <div class="history-item upcoming">
+                            <div class="trip-status">
+                                <div class="status-badge upcoming">À venir</div>
+                                <div class="trip-date">12 novembre 2025</div>
+                            </div>
+                            <div class="trip-info">
+                                <div class="trip-route">
+                                    <span class="city-name">Alger</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span class="city-name">Oran</span>
+                                </div>
+                                <div class="trip-details">
+                                    <span>14:30 - 19:00</span>
+                                    <span>•</span>
+                                    <span>Ahmed Mansouri</span>
+                                    <span>•</span>
+                                    <span>2,500 DA</span>
+                                </div>
+                            </div>
+                            <div class="trip-actions">
+                                <button class="btn btn-secondary btn-sm">Contacter</button>
+                                <button class="btn btn-danger btn-sm">Annuler</button>
+                            </div>
+                        </div>
+
+                        <!-- Trip History 3 -->
+                        <div class="history-item completed">
+                            <div class="trip-status">
+                                <div class="status-badge completed">Terminé</div>
+                                <div class="trip-date">5 novembre 2025</div>
+                            </div>
+                            <div class="trip-info">
+                                <div class="trip-route">
+                                    <span class="city-name">Annaba</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span class="city-name">Sétif</span>
+                                </div>
+                                <div class="trip-details">
+                                    <span>16:45 - 19:30</span>
+                                    <span>•</span>
+                                    <span>Karim Benali</span>
+                                    <span>•</span>
+                                    <span>1,800 DA</span>
+                                </div>
+                            </div>
+                            <div class="trip-actions">
+                                <button class="btn btn-secondary btn-sm">Voir détails</button>
+                                <span class="rating-display">⭐ 5.0</span>
+                            </div>
+                        </div>
+
+                        <!-- Trip History 4 -->
+                        <div class="history-item cancelled">
+                            <div class="trip-status">
+                                <div class="status-badge cancelled">Annulé</div>
+                                <div class="trip-date">1 novembre 2025</div>
+                            </div>
+                            <div class="trip-info">
+                                <div class="trip-route">
+                                    <span class="city-name">Alger</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                    <span class="city-name">Tizi Ouzou</span>
+                                </div>
+                                <div class="trip-details">
+                                    <span>10:00 - 11:30</span>
+                                    <span>•</span>
+                                    <span>Yacine Boudiaf</span>
+                                    <span>•</span>
+                                    <span>1,200 DA</span>
+                                </div>
+                            </div>
+                            <div class="trip-actions">
+                                <span class="cancellation-reason">Annulé par le conducteur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Mark all notifications as read
+        document.getElementById('markAllRead').addEventListener('click', function() {
+            document.querySelectorAll('.notification-item.new').forEach(item => {
+                item.classList.remove('new');
+            });
+            document.querySelector('.notification-badge').textContent = '0';
+        });
+
+        // Clear all notifications
+        document.getElementById('clearAll').addEventListener('click', function() {
+            if (confirm('Êtes-vous sûr de vouloir effacer toutes les notifications ?')) {
+                document.querySelector('.notifications-list').innerHTML = '<div class="empty-state">Aucune notification</div>';
+            }
+        });
+
+        // History filters
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+                
+                // Update active filter
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter history items
+                document.querySelectorAll('.history-item').forEach(item => {
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Notification actions
+        document.querySelectorAll('.notification-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.remove('new');
+            });
+        });
+
+        // Trip actions
+        document.querySelectorAll('.trip-actions .btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const action = this.textContent.trim();
+                alert(`Action: ${action}`);
+            });
+        });
+    </script>
+</body>
+</html>

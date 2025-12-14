@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Mon Profil</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/profil.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profil.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="nav-text">Mon Profil</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Mon Profil</h1>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar-section">
+                        <div class="profile-avatar-large">JD</div>
+                        <button class="change-photo-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                            Changer la photo
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name">John Doe</h2>
+                        <p class="profile-email">john.doe@email.com</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">4.8</span>
+                                <span class="stat-label">Note</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">23</span>
+                                <span class="stat-label">Trajets</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2</span>
+                                <span class="stat-label">Années</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="personal">Informations personnelles</button>
+                    <button class="tab-btn" data-tab="vehicle">Mon véhicule</button>
+                    <button class="tab-btn" data-tab="preferences">Préférences</button>
+                </div>
+
+                <!-- Personal Info Tab -->
+                <div class="tab-content active" id="personal">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Informations personnelles</h3>
+                            <button class="btn btn-secondary" id="editPersonalBtn">Modifier</button>
+                        </div>
+                        <div class="card-content">
+                            <form class="profile-form" id="personalForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Nom complet</label>
+                                        <input type="text" class="form-input" value="John Doe" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Nom d'utilisateur</label>
+                                        <input type="text" class="form-input" value="johndoe" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-input" value="john.doe@email.com" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-input" value="+213 555 123 456" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Date de naissance</label>
+                                        <input type="date" class="form-input" value="1990-05-15" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Genre</label>
+                                        <select class="form-input" disabled>
+                                            <option value="Homme" selected>Homme</option>
+                                            <option value="Femme">Femme</option>
+                                            <option value="Autre">Autre</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Adresse</label>
+                                    <input type="text" class="form-input" value="Alger, Algérie" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Bio</label>
+                                    <textarea class="form-textarea" rows="3" readonly>Passionné de voyages et de rencontres. J'aime partager mes trajets et découvrir de nouvelles personnes.</textarea>
+                                </div>
+                                <div class="form-actions hidden" id="personalActions">
+                                    <button type="button" class="btn btn-secondary" id="cancelPersonalBtn">Annuler</button>
+                                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Tab -->
+                <div class="tab-content" id="vehicle">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Mon véhicule</h3>
+                            <button class="btn btn-secondary" id="editVehicleBtn">Modifier</button>
+                        </div>
+                        <div class="card-content">
+                            <form class="profile-form" id="vehicleForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Marque et modèle</label>
+                                        <input type="text" class="form-input" value="Toyota Corolla" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Année</label>
+                                        <input type="number" class="form-input" value="2020" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Couleur</label>
+                                        <input type="text" class="form-input" value="Blanc" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Plaque d'immatriculation</label>
+                                        <input type="text" class="form-input" value="123456-16" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Type de carburant</label>
+                                        <select class="form-input" disabled>
+                                            <option value="Essence" selected>Essence</option>
+                                            <option value="Diesel">Diesel</option>
+                                            <option value="Électrique">Électrique</option>
+                                            <option value="Hybride">Hybride</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Nombre de places</label>
+                                        <select class="form-input" disabled>
+                                            <option value="4" selected>4 places</option>
+                                            <option value="5">5 places</option>
+                                            <option value="7">7 places</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Numéro de permis</label>
+                                    <input type="text" class="form-input" value="DL123456789" readonly>
+                                </div>
+                                <div class="form-actions hidden" id="vehicleActions">
+                                    <button type="button" class="btn btn-secondary" id="cancelVehicleBtn">Annuler</button>
+                                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="tab-content" id="preferences">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Préférences</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="preferences-section">
+                                <h4>Notifications</h4>
+                                <div class="preference-item">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="preference-info">
+                                        <div class="preference-title">Notifications par email</div>
+                                        <div class="preference-desc">Recevoir les notifications importantes par email</div>
+                                    </div>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="preference-info">
+                                        <div class="preference-title">Notifications push</div>
+                                        <div class="preference-desc">Recevoir les notifications sur l'application</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preferences-section">
+                                <h4>Confidentialité</h4>
+                                <div class="preference-item">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="preference-info">
+                                        <div class="preference-title">Profil public</div>
+                                        <div class="preference-desc">Permettre aux autres utilisateurs de voir votre profil</div>
+                                    </div>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="preference-info">
+                                        <div class="preference-title">Partager les données</div>
+                                        <div class="preference-desc">Partager les données anonymes pour améliorer le service</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Edit personal info
+        document.getElementById('editPersonalBtn').addEventListener('click', function() {
+            const form = document.getElementById('personalForm');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            const actions = document.getElementById('personalActions');
+            
+            inputs.forEach(input => {
+                input.removeAttribute('readonly');
+                input.removeAttribute('disabled');
+            });
+            
+            actions.classList.remove('hidden');
+            this.textContent = 'Annuler';
+            this.id = 'cancelPersonalBtn2';
+        });
+
+        // Edit vehicle info
+        document.getElementById('editVehicleBtn').addEventListener('click', function() {
+            const form = document.getElementById('vehicleForm');
+            const inputs = form.querySelectorAll('input, select');
+            const actions = document.getElementById('vehicleActions');
+            
+            inputs.forEach(input => {
+                input.removeAttribute('readonly');
+                input.removeAttribute('disabled');
+            });
+            
+            actions.classList.remove('hidden');
+            this.textContent = 'Annuler';
+        });
+
+        // Form submissions
+        document.getElementById('personalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Informations personnelles mises à jour !');
+        });
+
+        document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Informations du véhicule mises à jour !');
+        });
+    </script>
+</body>
+</html>

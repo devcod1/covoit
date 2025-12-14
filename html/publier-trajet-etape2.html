@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Publier un Trajet - Étape 2</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/publier.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="conductor-dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Tableau de Bord</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="publier-trajet.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="m2 17 10 5 10-5"/>
+                            <path d="m2 12 10 5 10-5"/>
+                        </svg>
+                        <span class="nav-text">Publier Trajet</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Publier un nouveau trajet</h1>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="publish-container">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar">
+                        <div class="progress-step completed">
+                            <div class="step-number">✓</div>
+                            <div class="step-label">Informations sur le trajet</div>
+                        </div>
+                        <div class="progress-line active"></div>
+                        <div class="progress-step active">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Détails et préférences</div>
+                        </div>
+                    </div>
+
+                    <div class="publish-header">
+                        <h2>Détails et préférences</h2>
+                        <p>Configurez les détails de votre trajet et vos préférences de voyage.</p>
+                    </div>
+
+                    <form class="publish-form" id="publishFormStep2">
+                        <!-- Trip Summary -->
+                        <div class="form-section trip-summary">
+                            <h3>Récapitulatif de votre trajet</h3>
+                            <div class="summary-card">
+                                <div class="summary-route">
+                                    <div class="summary-point">
+                                        <div class="summary-city">ORAN</div>
+                                        <div class="summary-time">10:00</div>
+                                    </div>
+                                    <div class="summary-arrow">→</div>
+                                    <div class="summary-stops">
+                                        <span class="summary-stop">Blida</span>
+                                        <span class="summary-stop">Chlef</span>
+                                    </div>
+                                    <div class="summary-arrow">→</div>
+                                    <div class="summary-point">
+                                        <div class="summary-city">ALGER</div>
+                                        <div class="summary-time">14:30</div>
+                                    </div>
+                                </div>
+                                <div class="summary-date">7 novembre 2025</div>
+                            </div>
+                        </div>
+
+                        <!-- Pricing and Seats -->
+                        <div class="form-section">
+                            <h3>Prix et places</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Prix par place (DA)</label>
+                                    <div class="input-with-icon">
+                                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                        </svg>
+                                        <input type="number" class="form-input" placeholder="2500" min="100" max="10000" required>
+                                    </div>
+                                    <small class="form-hint">Prix recommandé : 2000-3000 DA</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Places disponibles</label>
+                                    <select class="form-input" required>
+                                        <option value="">Choisir le nombre de places</option>
+                                        <option value="1">1 place</option>
+                                        <option value="2">2 places</option>
+                                        <option value="3">3 places</option>
+                                        <option value="4">4 places</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trip Options -->
+                        <div class="form-section">
+                            <h3>Options du trajet</h3>
+                            <div class="options-grid">
+                                <div class="option-card">
+                                    <div class="option-header">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66L9.64 16.2a2 2 0 0 1-2.83-2.83l8.49-8.49"/>
+                                        </svg>
+                                        <span>Bagages</span>
+                                    </div>
+                                    <div class="option-choices">
+                                        <label class="radio-option">
+                                            <input type="radio" name="luggage" value="small" checked>
+                                            <span class="radio-custom"></span>
+                                            <span>Petits bagages seulement</span>
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="radio" name="luggage" value="large">
+                                            <span class="radio-custom"></span>
+                                            <span>Bagages volumineux acceptés</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="option-card">
+                                    <div class="option-header">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                        </svg>
+                                        <span>Animaux</span>
+                                    </div>
+                                    <div class="option-choices">
+                                        <label class="radio-option">
+                                            <input type="radio" name="pets" value="no" checked>
+                                            <span class="radio-custom"></span>
+                                            <span>Animaux non acceptés</span>
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="radio" name="pets" value="yes">
+                                            <span class="radio-custom"></span>
+                                            <span>Animaux acceptés</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="option-card">
+                                    <div class="option-header">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+                                        </svg>
+                                        <span>Fumeur</span>
+                                    </div>
+                                    <div class="option-choices">
+                                        <label class="radio-option">
+                                            <input type="radio" name="smoking" value="no" checked>
+                                            <span class="radio-custom"></span>
+                                            <span>Fumeur non accepté</span>
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="radio" name="smoking" value="yes">
+                                            <span class="radio-custom"></span>
+                                            <span>Fumeur accepté</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Travel Preferences -->
+                        <div class="form-section">
+                            <h3>Préférences de voyage</h3>
+                            <div class="preferences-grid">
+                                <div class="preference-group">
+                                    <h4>Ambiance de voyage</h4>
+                                    <div class="preference-options">
+                                        <label class="checkbox-option">
+                                            <input type="checkbox" name="music" checked>
+                                            <span class="checkbox-custom"></span>
+                                            <span>Musique autorisée</span>
+                                        </label>
+                                        <label class="checkbox-option">
+                                            <input type="checkbox" name="conversation" checked>
+                                            <span class="checkbox-custom"></span>
+                                            <span>Conversation modérée</span>
+                                        </label>
+                                        <label class="checkbox-option">
+                                            <input type="checkbox" name="quiet">
+                                            <span class="checkbox-custom"></span>
+                                            <span>Trajet silencieux</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="preference-group">
+                                    <h4>Réservation</h4>
+                                    <div class="preference-options">
+                                        <label class="checkbox-option">
+                                            <input type="checkbox" name="instant_booking" checked>
+                                            <span class="checkbox-custom"></span>
+                                            <span>Réservation instantanée</span>
+                                        </label>
+                                        <label class="checkbox-option">
+                                            <input type="checkbox" name="women_only">
+                                            <span class="checkbox-custom"></span>
+                                            <span>Femmes uniquement</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Notes -->
+                        <div class="form-section">
+                            <h3>Informations supplémentaires</h3>
+                            <div class="form-group">
+                                <label class="form-label">Notes pour les passagers (optionnel)</label>
+                                <textarea class="form-textarea" rows="4" placeholder="Ajoutez des informations utiles : point de rendez-vous précis, consignes particulières, etc."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="history.back()">Retour</button>
+                            <button type="submit" class="btn btn-primary">Publier le trajet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Load data from step 1
+        document.addEventListener('DOMContentLoaded', function() {
+            const step1Data = JSON.parse(sessionStorage.getItem('tripStep1Data') || '{}');
+            
+            if (step1Data.departure && step1Data.arrival) {
+                // Update summary
+                document.querySelector('.summary-city').textContent = step1Data.departure;
+                document.querySelectorAll('.summary-city')[1].textContent = step1Data.arrival;
+                document.querySelector('.summary-time').textContent = step1Data.time;
+                document.querySelectorAll('.summary-time')[1].textContent = calculateArrivalTime(step1Data.time);
+                
+                // Update date
+                const date = new Date(step1Data.date);
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                document.querySelector('.summary-date').textContent = date.toLocaleDateString('fr-FR', options);
+                
+                // Update stops
+                const stopsContainer = document.querySelector('.summary-stops');
+                stopsContainer.innerHTML = '';
+                step1Data.stops.forEach(stop => {
+                    const stopElement = document.createElement('span');
+                    stopElement.className = 'summary-stop';
+                    stopElement.textContent = stop;
+                    stopsContainer.appendChild(stopElement);
+                });
+                
+                if (step1Data.stops.length === 0) {
+                    stopsContainer.innerHTML = '<span class="summary-stop">Trajet direct</span>';
+                }
+            }
+        });
+        
+        function calculateArrivalTime(departureTime) {
+            // Simple calculation - add 4h30 for demo
+            const [hours, minutes] = departureTime.split(':').map(Number);
+            const totalMinutes = hours * 60 + minutes + 270; // +4h30
+            const newHours = Math.floor(totalMinutes / 60) % 24;
+            const newMinutes = totalMinutes % 60;
+            return `${newHours.toString().padStart(2, '0')}:${newMinutes.toString().padStart(2, '0')}`;
+        }
+
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Form submission
+        document.getElementById('publishFormStep2').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Publication en cours...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Trajet publié avec succès ! Vous allez être redirigé vers vos trajets.');
+                window.location.href = 'mes-trajets-conducteur.html';
+            }, 2000);
+        });
+
+        // Radio button exclusivity for preferences
+        document.querySelectorAll('input[name="quiet"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.checked) {
+                    document.querySelector('input[name="music"]').checked = false;
+                    document.querySelector('input[name="conversation"]').checked = false;
+                }
+            });
+        });
+
+        document.querySelectorAll('input[name="music"], input[name="conversation"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.checked) {
+                    document.querySelector('input[name="quiet"]').checked = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CovoitEase - Publier un Trajet</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/publier.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <div class="sidebar-header">
+                <img src="../logo/covoitease_logo.png" alt="CovoitEase" class="logo">
+                <span class="logo-text">CovoitEase</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="conductor-dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">Tableau de Bord</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="publier-trajet.html" class="nav-link active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="m2 17 10 5 10-5"/>
+                            <path d="m2 12 10 5 10-5"/>
+                        </svg>
+                        <span class="nav-text">Publier Trajet</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="messagerie.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span class="nav-text">Messages</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Publier un nouveau trajet</h1>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="publish-container">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar">
+                        <div class="progress-step active">
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step">
+                            <div class="step-number">2</div>
+                        </div>
+                    </div>
+
+                    <div class="publish-header">
+                        <h2>Informations sur le trajet</h2>
+                        <p>Indiquez les détails de votre départ et de votre arrivée.</p>
+                    </div>
+
+                    <form class="publish-form" id="publishForm">
+                        <div class="form-section">
+                            <!-- Departure Location -->
+                            <div class="form-group location-group">
+                                <label class="form-label">Ville de départ</label>
+                                <div class="location-input">
+                                    <svg class="location-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <input type="text" class="form-input" placeholder="ORAN" value="ORAN" required>
+                                </div>
+                            </div>
+
+                            <!-- Intermediate Stops -->
+                            <div class="stops-container" id="stopsContainer">
+                                <!-- Stops will be added here dynamically -->
+                            </div>
+
+                            <!-- Add Stop Button -->
+                            <div class="add-stop-section">
+                                <button type="button" class="add-stop-btn" id="addStopBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                    ajoute une autre destination
+                                </button>
+                            </div>
+
+                            <!-- Arrival Location -->
+                            <div class="form-group location-group">
+                                <label class="form-label">Ville d'arrivée</label>
+                                <div class="location-input">
+                                    <svg class="location-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <input type="text" class="form-input" placeholder="ALGER" value="ALGER" required>
+                                </div>
+                            </div>
+
+                            <!-- Date and Time -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Date du trajet</label>
+                                    <div class="input-with-icon">
+                                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <input type="date" class="form-input" value="2025-11-07" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Heure de départ</label>
+                                    <div class="input-with-icon">
+                                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12,6 12,12 16,14"/>
+                                        </svg>
+                                        <input type="time" class="form-input" value="10:00" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="history.back()">Annuler</button>
+                            <button type="button" class="btn btn-primary" id="nextStepBtn">Suivant</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let stopCounter = 0;
+
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('minimized');
+        });
+
+        // Add stop functionality
+        document.getElementById('addStopBtn').addEventListener('click', function() {
+            stopCounter++;
+            const stopsContainer = document.getElementById('stopsContainer');
+            
+            const stopDiv = document.createElement('div');
+            stopDiv.className = 'form-group location-group intermediate-stop';
+            stopDiv.innerHTML = `
+                <label class="form-label">Arrêt intermédiaire ${stopCounter}</label>
+                <div class="location-input">
+                    <svg class="location-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <input type="text" class="form-input" placeholder="Ville d'arrêt" required>
+                    <button type="button" class="remove-stop-btn" onclick="removeStop(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            stopsContainer.appendChild(stopDiv);
+            
+            // Add animation
+            setTimeout(() => {
+                stopDiv.classList.add('show');
+            }, 10);
+        });
+
+        // Remove stop functionality
+        function removeStop(button) {
+            const stopDiv = button.closest('.intermediate-stop');
+            stopDiv.classList.add('removing');
+            setTimeout(() => {
+                stopDiv.remove();
+                updateStopLabels();
+            }, 300);
+        }
+
+        // Update stop labels after removal
+        function updateStopLabels() {
+            const stops = document.querySelectorAll('.intermediate-stop');
+            stops.forEach((stop, index) => {
+                const label = stop.querySelector('.form-label');
+                label.textContent = `Arrêt intermédiaire ${index + 1}`;
+            });
+            stopCounter = stops.length;
+        }
+
+        // Next step
+        document.getElementById('nextStepBtn').addEventListener('click', function() {
+            // Validate form
+            const form = document.getElementById('publishForm');
+            if (form.checkValidity()) {
+                // Store form data in sessionStorage for step 2
+                const formData = {
+                    departure: form.querySelector('input[placeholder="ORAN"]').value,
+                    arrival: form.querySelector('input[placeholder="ALGER"]').value,
+                    date: form.querySelector('input[type="date"]').value,
+                    time: form.querySelector('input[type="time"]').value,
+                    stops: []
+                };
+                
+                // Collect intermediate stops
+                const stops = form.querySelectorAll('.intermediate-stop input');
+                stops.forEach(stop => {
+                    if (stop.value.trim()) {
+                        formData.stops.push(stop.value.trim());
+                    }
+                });
+                
+                sessionStorage.setItem('tripStep1Data', JSON.stringify(formData));
+                
+                // Redirect to step 2
+                window.location.href = 'publier-trajet-etape2.html';
+            } else {
+                form.reportValidity();
+            }
+        });
+    </script>
+</body>
+</html>
